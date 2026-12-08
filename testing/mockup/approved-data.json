@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "about": "The words and rows the client approved, screen by screen. The QA database holds a record for every row here, so each screen opens in QA showing exactly these values, in this order. Dates read as of approved_on.",
+  "approved_on": "2026-12-08",
+  "screens": {
+    "/": {
+      "words": {
+        "h1": "My Tasks",
+        "newTaskLabel": "New task",
+        "addTaskButton": "Add task",
+        "count": "4 tasks left",
+        "empty": "No tasks yet — add your first one above."
+      },
+      "lists": {
+        "list1": {
+          "columns": [],
+          "rows": [
+            {
+              "v": "0",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "rowId": "6",
+              "inputAriaLabel": "Mark done: Book dentist appointment",
+              "title": "Book dentist appointment",
+              "btnVwAction": "edit-book-dentist-appointment",
+              "btnAriaLabel": "Edit Book dentist appointment",
+              "btnVwAction2": "delete-book-dentist-appointment",
+              "btnAriaLabel2": "Delete Book dentist appointment"
+            },
+            {
+              "v": "0",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "rowId": "5",
+              "inputAriaLabel": "Mark done: Reply to Priya about the weekend trip",
+              "title": "Reply to Priya about the weekend trip",
+              "btnVwAction": "edit-reply-to-priya-about-the-weekend-tr",
+              "btnAriaLabel": "Edit Reply to Priya about the weekend trip",
+              "btnVwAction2": "delete-reply-to-priya-about-the-weekend",
+              "btnAriaLabel2": "Delete Reply to Priya about the weekend trip"
+            },
+            {
+              "v": "1",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "rowId": "4",
+              "inputAriaLabel": "Mark done: Pick up dry cleaning",
+              "title": "Pick up dry cleaning",
+              "btnVwAction": "edit-pick-up-dry-cleaning",
+              "btnAriaLabel": "Edit Pick up dry cleaning",
+              "btnVwAction2": "delete-pick-up-dry-cleaning",
+              "btnAriaLabel2": "Delete Pick up dry cleaning"
+            },
+            {
+              "v": "0",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "rowId": "3",
+              "inputAriaLabel": "Mark done: Buy groceries: milk, eggs, spinach",
+              "title": "Buy groceries: milk, eggs, spinach",
+              "btnVwAction": "edit-buy-groceries-milk-eggs-spinach",
+              "btnAriaLabel": "Edit Buy groceries: milk, eggs, spinach",
+              "btnVwAction2": "delete-buy-groceries-milk-eggs-spinach",
+              "btnAriaLabel2": "Delete Buy groceries: milk, eggs, spinach"
+            },
+            {
+              "v": "1",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "rowId": "2",
+              "inputAriaLabel": "Mark done: Renew car insurance",
+              "title": "Renew car insurance",
+              "btnVwAction": "edit-renew-car-insurance",
+              "btnAriaLabel": "Edit Renew car insurance",
+              "btnVwAction2": "delete-renew-car-insurance",
+              "btnAriaLabel2": "Delete Renew car insurance"
+            },
+            {
+              "v": "0",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "rowId": "1",
+              "inputAriaLabel": "Mark done: Water the balcony plants",
+              "title": "Water the balcony plants",
+              "btnVwAction": "edit-water-the-balcony-plants",
+              "btnAriaLabel": "Edit Water the balcony plants",
+              "btnVwAction2": "delete-water-the-balcony-plants",
+              "btnAriaLabel2": "Delete Water the balcony plants"
+            }
+          ]
+        }
+      }
+    },
+    "/__shell__": {
+      "words": {
+        "brandName": "Testing",
+        "myTasksLink": "My Tasks",
+        "dialogH2": "Delete this task?",
+        "cancelButton": "Cancel",
+        "deleteButton": "Delete"
+      },
+      "lists": {}
+    }
+  }
+}

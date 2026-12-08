@@ -1,0 +1,34 @@
+// Prisma schema for the Testing todo app.
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Todo {
+  id        String   @id @default(uuid())
+  title     String   @db.VarChar(200)
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+/// The accounts the sign-in kernel keeps (src/db/account-store.ts).
+model Account {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  roles        String[]
+  name         String?
+  active       Boolean  @default(true)
+  profile      Json     @default("{}")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

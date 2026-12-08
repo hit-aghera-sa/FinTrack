@@ -1,0 +1,47 @@
+{
+  "name": "app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:app": "node -e \"const f=require('fs');const s=f.existsSync('prisma/schema.prisma')?'':f.existsSync('prisma/schema')?' --schema prisma/schema':null;if(s!==null)require('child_process').execSync('prisma generate'+s,{stdio:'inherit'})\" && vite build --outDir dist/client && tsc -p tsconfig.server.json && node scripts/seal-dist-esm.mjs",
+    "build": "npm run build:app && tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server/index.js",
+    "preview": "vite preview --outDir dist/client",
+    "test:unit": "vitest run",
+    "lint": "eslint .",
+    "db:seed": "prisma db seed",
+    "db:migrate": "prisma migrate deploy",
+    "test:acceptance": "playwright test --config=playwright.config.js",
+    "test": "npm run test:acceptance"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "fastify": "^5.12.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@playwright/test": "1.65.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.15.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^15.12.0",
+    "jsdom": "^25.0.1",
+    "prisma": "^6.19.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.15.0",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9",
+    "tsx": "^4.19.2"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

@@ -2,7 +2,7 @@
 //
 // The one title rule shared by the API and the UI.
 
-export const TODO_TITLE_MAX_LENGTH: 200 = 200;
+export const TODO_TITLE_MAX_LENGTH = 200 as const;
 
 export type TitleValidation = { ok: true; title: string } | { ok: false; message: string };
 

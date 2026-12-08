@@ -3,7 +3,15 @@ import type { ScreenContext } from '../../screen-kit.js';
 import { ApiError } from '../../core/http.js';
 import type { CreateTodoInput, RenameTodoInput, SetTodoDoneInput, Todo } from '../../models/todo.js';
 import type { TodosClient } from './api/todos-client.js';
-import { createHomeBehaviour, homeDataOf, HOME_ACTIONS, NEW_TASK_FIELD, todoToRow } from './HomeBehaviour.js';
+import {
+  ADD_TASK_BUTTON_LABEL,
+  createHomeBehaviour,
+  homeDataOf,
+  HOME_ACTIONS,
+  HOME_HEADING,
+  NEW_TASK_FIELD,
+  todoToRow,
+} from './HomeBehaviour.js';
 import { LOAD_FAILED_MESSAGE, TASK_GONE_MESSAGE, type TaskRef } from './my-tasks-model.js';
 
 const ctx: ScreenContext = { params: {}, query: {}, path: '/' };
@@ -113,7 +121,16 @@ describe('HomeBehaviour load', () => {
   it('shows the todos newest first with the remaining count', async () => {
     const { behaviour } = setup();
     const data = await behaviour.load(ctx);
-    expect(data).toEqual({ text: { count: '1 task left' }, list1: [rowB, rowA] });
+    expect(data).toEqual({
+      text: { h1: HOME_HEADING, addTaskButton: ADD_TASK_BUTTON_LABEL, count: '1 task left' },
+      list1: [rowB, rowA],
+    });
+  });
+
+  it('shows the heading "My To-Do List" and the button "Please Add a task"', () => {
+    const data = homeDataOf([]);
+    expect(data.text?.h1).toBe('My To-Do List');
+    expect(data.text?.addTaskButton).toBe('Please Add a task');
   });
 
   it('marks done rows with the done shape and names controls by title', () => {
@@ -122,7 +139,10 @@ describe('HomeBehaviour load', () => {
   });
 
   it('gives an empty list and a zero count when there are no todos', () => {
-    expect(homeDataOf([])).toEqual({ text: { count: '0 tasks left' }, list1: [] });
+    expect(homeDataOf([])).toEqual({
+      text: { h1: HOME_HEADING, addTaskButton: ADD_TASK_BUTTON_LABEL, count: '0 tasks left' },
+      list1: [],
+    });
   });
 
   it('throws a readable message when the list cannot load', async () => {

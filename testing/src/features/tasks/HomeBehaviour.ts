@@ -45,6 +45,12 @@ export type HomeAction = (typeof HOME_ACTIONS)[keyof typeof HOME_ACTIONS];
 /** The add form's text field. */
 export const NEW_TASK_FIELD = 'new-task';
 
+/** The page heading on /. */
+export const HOME_HEADING = 'My To-Do List';
+
+/** The add form's button. */
+export const ADD_TASK_BUTTON_LABEL = 'Please Add a task';
+
 export interface HomeBehaviourDeps {
   readonly client: TodosClient;
   /** Ask for a task's new wording: the checked, trimmed title, or null when cancelled. */
@@ -75,7 +81,11 @@ export function todoToRow(todo: Todo): HomeScreenList1Item {
 export function homeDataOf(todos: readonly Todo[]): HomeData {
   const ordered = orderNewestFirst(todos);
   return {
-    text: { count: remainingLabel(countRemaining(ordered)) },
+    text: {
+      h1: HOME_HEADING,
+      addTaskButton: ADD_TASK_BUTTON_LABEL,
+      count: remainingLabel(countRemaining(ordered)),
+    },
     list1: ordered.map((todo: Todo) => todoToRow(todo)),
   };
 }

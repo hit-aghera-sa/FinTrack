@@ -1,0 +1,34 @@
+// Prisma schema for Test Project: one list of tasks, and the accounts the sign-in kernel keeps.
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// The accounts the engine's sign-in kernel keeps (src/db/account-store.ts): staff sign-in only, no self sign-up.
+model Account {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  roles        String[]
+  name         String?
+  active       Boolean  @default(true)
+  profile      Json     @default("{}")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Task {
+  id        String   @id @default(uuid())
+  title     String   @db.Text
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt, id])
+}

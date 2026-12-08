@@ -1,0 +1,105 @@
+import { isTaskId, parseTaskTitle, toTaskDto } from '../../models/task.js';
+import { taskRepository } from '../../db/task-repository.js';
+/** The address of one task. */
+export const TASK_ITEM_ROUTE = '/api/tasks/:id';
+/** 404 body message for an unknown or malformed id. */
+export const TASK_NOT_FOUND_MESSAGE = 'Task not found';
+/** 400 message when the body is not a JSON object. */
+export const TASK_EDIT_BODY_MESSAGE = 'Send a JSON object with a title or a done value.';
+/** 400 message when the body has neither title nor done. */
+export const TASK_EDIT_EMPTY_MESSAGE = 'Provide a title or a done value to update.';
+/** 400 message when done is not a boolean. */
+export const TASK_EDIT_DONE_MESSAGE = 'Done must be true or false.';
+/** 500 message: generic, never a stack trace. */
+export const TASK_EDIT_INTERNAL_MESSAGE = 'Something went wrong. Please try again.';
+const ALLOWED_FIELDS = new Set(['title', 'done']);
+/** Message for a field the PATCH body does not accept. */
+export function unknownFieldMessage(field) {
+    return `Unknown field: ${field}.`;
+}
+/**
+ * Checks a PATCH body: a JSON object with at least one of title (checked by parseTaskTitle) and done (a boolean), and
+ * no other field.
+ */
+export function parseTaskEditBody(body) {
+    if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+        return { ok: false, error: TASK_EDIT_BODY_MESSAGE };
+    }
+    const fields = new Map(Object.entries(body));
+    for (const key of fields.keys()) {
+        if (!ALLOWED_FIELDS.has(key)) {
+            return { ok: false, error: unknownFieldMessage(key) };
+        }
+    }
+    if (!fields.has('title') && !fields.has('done')) {
+        return { ok: false, error: TASK_EDIT_EMPTY_MESSAGE };
+    }
+    const changes = {};
+    if (fields.has('title')) {
+        const parsed = parseTaskTitle(fields.get('title'));
+        if (!parsed.ok) {
+            return { ok: false, error: parsed.error };
+        }
+        changes.title = parsed.title;
+    }
+    if (fields.has('done')) {
+        const done = fields.get('done');
+        if (typeof done !== 'boolean') {
+            return { ok: false, error: TASK_EDIT_DONE_MESSAGE };
+        }
+        changes.done = done;
+    }
+    return { ok: true, changes };
+}
+const routeSchema = {
+    params: {
+        type: 'object',
+        required: ['id'],
+        properties: { id: { type: 'string' } },
+    },
+    body: { type: 'object' },
+};
+/** Every /api route of task-edit, registered on the server. */
+export async function registerTaskEditRoutes(app, opts) {
+    const repository = opts?.repository ?? taskRepository;
+    // Another lane may already serve PATCH on this address; registering it twice would stop the server from booting.
+    if (app.hasRoute({ method: 'PATCH', url: TASK_ITEM_ROUTE })) {
+        return;
+    }
+    app.patch(TASK_ITEM_ROUTE, { schema: routeSchema, attachValidation: true }, async (request, reply) => {
+        if (request.validationError) {
+            return reply.code(400).send({ error: TASK_EDIT_BODY_MESSAGE });
+        }
+        const parsed = parseTaskEditBody(request.body);
+        if (!parsed.ok) {
+            return reply.code(400).send({ error: parsed.error });
+        }
+        const id = request.params.id;
+        if (!isTaskId(id)) {
+            return reply.code(404).send({ error: TASK_NOT_FOUND_MESSAGE });
+        }
+        try {
+            let task = null;
+            if (parsed.changes.title !== undefined) {
+                task = await repository.updateTitle(id, parsed.changes.title);
+                if (task === null) {
+                    return reply.code(404).send({ error: TASK_NOT_FOUND_MESSAGE });
+                }
+            }
+            if (parsed.changes.done !== undefined) {
+                task = await repository.setDone(id, parsed.changes.done);
+                if (task === null) {
+                    return reply.code(404).send({ error: TASK_NOT_FOUND_MESSAGE });
+                }
+            }
+            if (task === null) {
+                return reply.code(404).send({ error: TASK_NOT_FOUND_MESSAGE });
+            }
+            return reply.code(200).send(toTaskDto(task));
+        }
+        catch (error) {
+            request.log.error({ err: error }, 'Updating a task failed');
+            return reply.code(500).send({ error: TASK_EDIT_INTERNAL_MESSAGE });
+        }
+    });
+}

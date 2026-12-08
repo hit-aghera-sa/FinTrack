@@ -1,0 +1,42 @@
+{
+  "forms": {
+    "signIn": null,
+    "signUp": null
+  },
+  "roles": [
+    "Administrator"
+  ],
+  "method": "password",
+  "signIn": {
+    "api": {
+      "path": "/api/auth/login",
+      "method": "POST"
+    },
+    "page": "/sign-in"
+  },
+  "signUp": null,
+  "screens": {
+    "/": "public"
+  },
+  "session": {
+    "path": "/api/auth/me",
+    "method": "GET"
+  },
+  "signOut": {
+    "path": "/api/auth/logout",
+    "method": "POST"
+  },
+  "version": 1,
+  "accounts": {
+    "approval": false,
+    "invitations": false,
+    "accountLinking": false,
+    "staffCreatedOnly": true
+  },
+  "firstAdmin": {
+    "role": "Administrator",
+    "emailEnv": "APP_INITIAL_ADMIN_EMAIL",
+    "passwordEnv": "APP_INITIAL_ADMIN_PASSWORD"
+  },
+  "namedByBrief": []
+}

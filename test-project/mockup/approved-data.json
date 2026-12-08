@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "about": "The words and rows the client approved, screen by screen. The QA database holds a record for every row here, so each screen opens in QA showing exactly these values, in this order. Dates read as of approved_on.",
+  "approved_on": "2026-12-08",
+  "screens": {
+    "/": {
+      "words": {
+        "h1": "My Tasks",
+        "newTaskLabel": "New task",
+        "addTaskButton": "Add task",
+        "countSpan": "3 tasks left to do",
+        "badge": "5 total",
+        "title": "Book dentist appointment for next month",
+        "editButton": "Edit",
+        "deleteButton": "Delete",
+        "title2": "Pick up groceries: oats, spinach, lemons, olive oil and a loaf of sourdough from the bakery on Elm Street",
+        "editButton2": "Edit",
+        "deleteButton2": "Delete",
+        "title3": "Reply to Priya about the weekend hike",
+        "editButton3": "Edit",
+        "deleteButton3": "Delete",
+        "empty": "No tasks yet — add your first one above."
+      },
+      "lists": {
+        "list1": {
+          "columns": [],
+          "rows": [
+            {
+              "v": "0",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "title": "Renew library books"
+            },
+            {
+              "v": "1",
+              "btn": "Edit",
+              "btn2": "Delete",
+              "title": "Water the plants"
+            }
+          ]
+        }
+      }
+    },
+    "/__shell__": {
+      "words": {
+        "name": "Test Project",
+        "sub": "One list, always saved",
+        "dialogH2": "Delete this task?",
+        "cancelButton": "Cancel",
+        "deleteButton": "Delete"
+      },
+      "lists": {}
+    }
+  }
+}
